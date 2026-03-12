@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. Himanchu A Rawal — Physiotherapy &amp; Sports Rehab, Bangalore</title>
+  <meta name="description" content="Expert Musculoskeletal & Sports Physiotherapy in Bangalore. Specialising in shoulder rehab, sports injuries, post-surgical care, and aquatic therapy."/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0f1e3c;
+      --navy-mid: #1a2f52;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f7f3ec;
+      --white: #ffffff;
+      --text: #2a2a2a;
+      --muted: #6b7280;
+      --light-border: rgba(0,0,0,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* TOP BAR */
+    .topbar {
+      background: var(--navy);
+      padding: 10px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar-left { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .topbar-right { display: flex; gap: 28px; }
+    .topbar-right a {
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.2s;
+    }
+    .topbar-right a:hover { color: var(--white); }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--light-border);
+      z-index: 100;
+      padding: 0 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 18px 0;
+    }
+    .nav-brand em { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; list-style: none; gap: 36px; align-items: center; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 24px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .nav-links a:hover { color: var(--navy); border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+      padding: 10px 22px !important;
+      font-weight: 600 !important;
+      border-bottom: none !important;
+      letter-spacing: 0.5px !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 92vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 65% 40%, rgba(201,168,76,0.1) 0%, transparent 60%);
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.2s;
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 4.5vw, 66px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.4s;
+    }
+    .hero-h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.62);
+      max-width: 440px;
+      margin-top: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.6s;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.8s;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 16px 32px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.75);
+      padding: 16px 32px;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: border-color 0.3s, color 0.3s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .hero-trust {
+      display: flex;
+      gap: 44px;
+      margin-top: 64px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 1s;
+    }
+    .trust-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .trust-label { font-size: 11px; color: rgba(255,255,255,0.38); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 5px; }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 0.5s;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 380px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .hero-card-cred {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .card-svc {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      font-weight: 300;
+    }
+    .card-svc:last-of-type { border-bottom: none; }
+    .svc-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+    .card-phone {
+      margin-top: 32px;
+      display: block;
+      background: var(--gold);
+      color: var(--navy);
+      text-align: center;
+      padding: 17px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .card-phone:hover { background: var(--gold-light); }
+
+    /* SHARED SECTION STYLES */
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    .sec-label { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 3.5vw, 52px);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 56px;
+    }
+    .sec-title em { font-style: italic; color: var(--gold); }
+
+    /* SERVICES */
+    #services { background: var(--white); padding: 100px 80px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+    .svc-card {
+      padding: 44px 36px;
+      background: var(--cream);
+      border-top: 3px solid transparent;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .svc-card:hover { border-top-color: var(--gold); background: var(--white); transform: translateY(-4px); }
+    .svc-icon { font-size: 38px; margin-bottom: 20px; }
+    .svc-name { font-size: 18px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+    .svc-desc { font-size: 14px; line-height: 1.8; color: var(--muted); font-weight: 300; }
+
+    /* CONDITIONS */
+    #conditions { background: var(--navy); padding: 100px 80px; }
+    #conditions .sec-title { color: var(--white); }
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .cond-item {
+      padding: 22px 20px;
+      border: 1px solid rgba(201,168,76,0.15);
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s;
+      line-height: 1.4;
+    }
+    .cond-item:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.4); color: var(--white); }
+    .cond-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+    /* WHY */
+    #why { background: var(--cream); padding: 100px 80px; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .why-card {
+      padding: 32px 28px;
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+    }
+    .why-icon { font-size: 28px; margin-bottom: 14px; }
+    .why-name { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .why-desc { font-size: 13px; line-height: 1.75; color: var(--muted); font-weight: 300; }
+    .creds { display: flex; flex-direction: column; gap: 14px; margin-top: 36px; }
+    .cred {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--white);
+      border-left: 3px solid var(--gold);
+    }
+    .cred-icon { font-size: 20px; }
+    .cred-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+    .cred-sub { font-size: 12px; color: var(--muted); font-weight: 300; margin-top: 2px; }
+
+    /* ABOUT */
+    #about { background: var(--white); padding: 100px 80px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 90px;
+      position: relative;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 22px;
+      text-align: center;
+    }
+    .badge-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; line-height: 1; }
+    .badge-txt { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+    .about-text p { font-size: 16px; line-height: 1.85; color: var(--muted); font-weight: 300; margin-bottom: 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .tag { padding: 9px 18px; background: var(--cream); font-size: 13px; color: var(--navy); border: 1px solid var(--light-border); }
+
+    /* CONTACT */
+    #contact { background: var(--navy); padding: 100px 80px; }
+    #contact .sec-title { color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .contact-intro { font-size: 17px; line-height: 1.85; color: rgba(255,255,255,0.55); font-weight: 300; margin-bottom: 48px; }
+    .contact-methods { display: flex; flex-direction: column; gap: 20px; }
+    .cmethod {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+      color: var(--white);
+      transition: color 0.3s;
+    }
+    .cmethod:hover { color: var(--gold-light); }
+    .cmethod-icon {
+      width: 54px;
+      height: 54px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+    .cmethod:hover .cmethod-icon { background: rgba(201,168,76,0.22); }
+    .cmethod-lbl { font-size: 11px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; font-weight: 500; }
+    .cmethod-val { font-size: 16px; font-weight: 300; }
+    .form-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 44px;
+    }
+    .form-box-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .fg { margin-bottom: 18px; }
+    .fg input, .fg textarea, .fg select {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      padding: 14px 18px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s;
+      appearance: none;
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--gold); }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .fg select option { background: #1a2f52; }
+    .form-btn {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 17px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .form-btn:hover { background: var(--gold-light); }
+
+    /* FOOTER */
+    footer {
+      background: #080f1e;
+      padding: 44px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--white); }
+    .footer-brand em { color: var(--gold); font-style: italic; }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* POST-SURGICAL SHOULDER */
+    .shoulder-hero {
+      background: var(--navy);
+      padding: 80px 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .shoulder-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .shoulder-hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .shoulder-hero-text { padding-bottom: 80px; position: relative; z-index: 2; }
+    .shoulder-hero-text .sec-label { color: var(--gold-light); }
+    .shoulder-hero-text .sec-title { color: var(--white); margin-bottom: 20px; }
+    .shoulder-hero-lead {
+      font-size: 17px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+    .shoulder-hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 16px 30px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .shoulder-hero-cta:hover { background: var(--gold-light); }
+    .shoulder-hero-image {
+      position: relative;
+      z-index: 2;
+      align-self: end;
+    }
+    .shoulder-stats-bar {
+      display: flex;
+      gap: 0;
+    }
+    .shoulder-stat {
+      flex: 1;
+      padding: 32px 28px;
+      background: rgba(201,168,76,0.1);
+      border-top: 2px solid rgba(201,168,76,0.3);
+      text-align: center;
+    }
+    .shoulder-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .shoulder-stat-lbl {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .shoulder-reasons { background: var(--cream); padding: 80px 80px; }
+    .shoulder-reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .reason-card {
+      background: var(--white);
+      padding: 40px 32px;
+      border-top: 3px solid var(--gold);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .reason-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(15,30,60,0.08); }
+    .reason-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: rgba(201,168,76,0.25);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .reason-title { font-size: 18px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+    .reason-desc { font-size: 14px; line-height: 1.8; color: var(--muted); font-weight: 300; }
+
+    .shoulder-surgeries { background: var(--white); padding: 60px 80px; }
+    .surgeries-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .surgery-item {
+      padding: 24px 22px;
+      border: 1px solid var(--light-border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 400;
+      transition: all 0.3s;
+    }
+    .surgery-item:hover { border-color: var(--gold); background: var(--cream); }
+    .surgery-icon { font-size: 20px; flex-shrink: 0; }
+
+    .shoulder-cta-strip {
+      background: var(--gold);
+      padding: 60px 80px;
+    }
+    .shoulder-cta-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+    .strip-text {}
+    .strip-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .strip-sub { font-size: 15px; color: rgba(15,30,60,0.65); font-weight: 300; }
+    .strip-actions { display: flex; gap: 14px; flex-shrink: 0; }
+    .strip-btn-dark {
+      background: var(--navy);
+      color: var(--white);
+      padding: 16px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+      white-space: nowrap;
+    }
+    .strip-btn-dark:hover { background: #1a2f52; }
+    .strip-btn-outline {
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      padding: 16px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .strip-btn-outline:hover { background: var(--navy); color: var(--white); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 1024px) {
+      .services-grid, .cond-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid, .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar, .nav-links { display: none; }
+      nav { padding: 0 24px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-left { padding: 60px 28px; }
+      #services, #conditions, #why, #about, #contact { padding: 60px 28px; }
+      .services-grid, .cond-grid, .contact-grid, .why-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      footer { padding: 36px 28px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="topbar-left">📍 Bangalore, India &nbsp;·&nbsp; Musculoskeletal &amp; Sports Physiotherapy</span>
+  <div class="topbar-right">
+    <a href="tel:+917829957720">📞 +91 78299 57720</a>
+    <a href="/cdn-cgi/l/email-protection#224a4b4f434c414a57504355434e1a1b1462454f434b4e0c414d4f">✉ <span class="__cf_email__" data-cfemail="741c1d19151a171c0106150315184c4d42341319151d185a171b19">[email&#160;protected]</span></a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Dr. Himanchu <em>&nbsp;A Rawal</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#conditions">Conditions</a></li>
+    <li><a href="#shoulder">Shoulder Rehab</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+917829957720" class="nav-cta">📞 Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Musculoskeletal &amp; Sports Physiotherapy · Bangalore</p>
+    <h1 class="hero-h1">Restoring Movement.<br><em>Rebuilding Lives.</em></h1>
+    <p class="hero-sub">Expert, evidence-based physiotherapy for sports injuries, shoulder conditions, post-surgical recovery, and chronic pain — tailored to you.</p>
+    <div class="hero-actions">
+      <a href="tel:+917829957720" class="btn-primary">📞 Call +91 78299 57720</a>
+      <a href="#services" class="btn-outline">Our Services ↓</a>
+    </div>
+    <div class="hero-trust">
+      <div><div class="trust-num">5+</div><div class="trust-label">Years of Care</div></div>
+      <div><div class="trust-num">3,500+</div><div class="trust-label">Sessions</div></div>
+      <div><div class="trust-num">300+</div><div class="trust-label">Shoulders Treated</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-name">Dr. Himanchu A Rawal</div>
+      <div class="hero-card-cred">MPT · Musculoskeletal Sciences</div>
+      <div class="card-svc"><div class="svc-dot"></div>Shoulder &amp; Sports Injuries</div>
+      <div class="card-svc"><div class="svc-dot"></div>Post-Surgical Rehabilitation</div>
+      <div class="card-svc"><div class="svc-dot"></div>Aquatic Therapy</div>
+      <div class="card-svc"><div class="svc-dot"></div>Dry Needling &amp; Taping</div>
+      <div class="card-svc"><div class="svc-dot"></div>Geriatric Rehabilitation</div>
+      <a href="tel:+917829957720" class="card-phone">📞 Call to Book Appointment</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div id="services">
+  <div style="background:var(--white);padding:100px 80px;">
+    <div class="wrap">
+      <p class="sec-label">What We Offer</p>
+      <h2 class="sec-title">Specialised <em>Treatment</em> Services</h2>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon">🦴</div>
+          <div class="svc-name">Musculoskeletal Rehabilitation</div>
+          <div class="svc-desc">Comprehensive assessment and treatment of bone, joint, and soft-tissue conditions — from acute injuries to chronic pain. Personalised rehab plans that get you moving again.</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">⚽</div>
+          <div class="svc-name">Sports Physiotherapy</div>
+          <div class="svc-desc">Clinic and on-field sports rehab for athletes at all levels. Injury prevention, performance optimisation, and rapid return-to-sport protocols tailored to your sport.</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">🏥</div>
+          <div class="svc-name">Post-Surgical Rehabilitation</div>
+          <div class="svc-desc">Structured recovery programmes following orthopaedic surgeries. Safely restore strength, mobility, and function with expert clinical guidance at every stage.</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">💧</div>
+          <div class="svc-name">Aquatic Therapy</div>
+          <div class="svc-desc">Water-based rehabilitation for reduced joint load, improved mobility, and effective pain relief — ideal for post-surgical patients, arthritis, and complex conditions.</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">💉</div>
+          <div class="svc-name">Dry Needling &amp; Taping</div>
+          <div class="svc-desc">Targeted dry needling for trigger point release and myofascial pain relief. Combined with kinesiology taping to support injured tissues through recovery and activity.</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon">👴</div>
+          <div class="svc-name">Geriatric Rehabilitation</div>
+          <div class="svc-desc">Gentle, effective physiotherapy for older adults — improving balance, preventing falls, and restoring mobility and independence with empathy and clinical excellence.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONDITIONS -->
+<div id="conditions" style="background:var(--navy);padding:100px 80px;">
+  <div class="wrap">
+    <p class="sec-label" style="color:var(--gold-light)">We Treat</p>
+    <h2 class="sec-title" style="color:var(--white)">Common Conditions</h2>
+    <div class="cond-grid">
+      <div class="cond-item"><div class="cond-dot"></div>Shoulder Impingement &amp; Rotator Cuff</div>
+      <div class="cond-item"><div class="cond-dot"></div>Frozen Shoulder (Adhesive Capsulitis)</div>
+      <div class="cond-item"><div class="cond-dot"></div>Knee Ligament &amp; Meniscus Injuries</div>
+      <div class="cond-item"><div class="cond-dot"></div>Lower Back Pain &amp; Disc Problems</div>
+      <div class="cond-item"><div class="cond-dot"></div>Sports Muscle Strains &amp; Sprains</div>
+      <div class="cond-item"><div class="cond-dot"></div>Post-ACL &amp; Knee Replacement Rehab</div>
+      <div class="cond-item"><div class="cond-dot"></div>Tennis Elbow &amp; Golfer's Elbow</div>
+      <div class="cond-item"><div class="cond-dot"></div>Neck Pain &amp; Cervical Spondylosis</div>
+      <div class="cond-item"><div class="cond-dot"></div>Hip &amp; Groin Injuries</div>
+      <div class="cond-item"><div class="cond-dot"></div>Osteoarthritis &amp; Joint Pain</div>
+      <div class="cond-item"><div class="cond-dot"></div>Plantar Fasciitis &amp; Heel Pain</div>
+      <div class="cond-item"><div class="cond-dot"></div>Central Sensitisation Syndromes</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<div id="why" style="background:var(--cream);padding:100px 80px;">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <p class="sec-label">Why Choose Us</p>
+        <h2 class="sec-title">Evidence-Based.<br><em>Patient-Centred.</em></h2>
+        <p style="font-size:16px;line-height:1.85;color:var(--muted);font-weight:300;margin-bottom:12px;">Every treatment plan is grounded in current clinical research and tailored to your specific goals. You are not a diagnosis — you are an individual, and your recovery will be treated that way.</p>
+        <p style="font-size:16px;line-height:1.85;color:var(--muted);font-weight:300;">From elite athletes to seniors, every patient receives the same dedicated, outcome-driven care.</p>
+        <div class="creds">
+          <div class="cred"><span class="cred-icon">🎓</span><div><div class="cred-name">MPT — Musculoskeletal Sciences</div><div class="cred-sub">Manipal College of Health Professionals</div></div></div>
+          <div class="cred"><span class="cred-icon">🏆</span><div><div class="cred-name">London Shoulder Clinic Certified</div><div class="cred-sub">Advanced shoulder assessment &amp; management</div></div></div>
+          <div class="cred"><span class="cred-icon">🌊</span><div><div class="cred-name">Certified Aquatic Therapy Practitioner</div><div class="cred-sub">Specialised hydrotherapy techniques</div></div></div>
+          <div class="cred"><span class="cred-icon">🤖</span><div><div class="cred-name">AI &amp; ML in Healthcare Certified</div><div class="cred-sub">Govt. of India, 2026</div></div></div>
+        </div>
+      </div>
+      <div class="why-cards">
+        <div class="why-card"><div class="why-icon">🎯</div><div class="why-name">Goal-Oriented</div><div class="why-desc">Your recovery goals drive every decision. We track progress and adjust plans to keep you moving forward.</div></div>
+        <div class="why-card"><div class="why-icon">🔬</div><div class="why-name">Evidence-Based</div><div class="why-desc">Treatment rooted in current research — no guesswork. Science-led care that actually works.</div></div>
+        <div class="why-card"><div class="why-icon">🤝</div><div class="why-name">Personalised Care</div><div class="why-desc">No cookie-cutter treatments. Every session is tailored to your body, lifestyle, and timeline.</div></div>
+        <div class="why-card"><div class="why-icon">📊</div><div class="why-name">Outcome-Driven</div><div class="why-desc">We measure what matters — pain, function, strength, and your ability to do what you love.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POST-SURGICAL SHOULDER -->
+<div id="shoulder">
+
+  <!-- HERO BANNER -->
+  <div class="shoulder-hero">
+    <div class="shoulder-hero-inner">
+      <div class="shoulder-hero-text">
+        <p class="sec-label">Specialist Shoulder Care</p>
+        <h2 class="sec-title">Post-Surgical<br><em>Shoulder Rehab</em></h2>
+        <p class="shoulder-hero-lead">Surgery is only the beginning. The quality of your rehabilitation determines how fully — and how quickly — you recover. Dr. Rawal brings dedicated shoulder expertise, evidence-based protocols, and personalised attention to every stage of your post-operative journey.</p>
+        <a href="tel:+917829957720" class="shoulder-hero-cta">📞 Book a Consultation</a>
+      </div>
+      <div class="shoulder-hero-image">
+        <div class="shoulder-stats-bar">
+          <div class="shoulder-stat">
+            <div class="shoulder-stat-num">300+</div>
+            <div class="shoulder-stat-lbl">Shoulders Treated</div>
+          </div>
+          <div class="shoulder-stat">
+            <div class="shoulder-stat-num">5+</div>
+            <div class="shoulder-stat-lbl">Years Shoulder Focus</div>
+          </div>
+          <div class="shoulder-stat">
+            <div class="shoulder-stat-num">London</div>
+            <div class="shoulder-stat-lbl">Shoulder Clinic Certified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY DR. RAWAL -->
+  <div class="shoulder-reasons">
+    <div class="wrap">
+      <p class="sec-label">Why Choose Dr. Rawal</p>
+      <h2 class="sec-title">The Right Hands<br>for Your <em>Shoulder Recovery</em></h2>
+      <div class="shoulder-reasons-grid">
+        <div class="reason-card">
+          <div class="reason-num">01</div>
+          <div class="reason-title">Dedicated Shoulder Expertise</div>
+          <div class="reason-desc">Dr. Rawal is a London Shoulder Clinic Certified practitioner with over 300 shoulder cases assessed and treated. Shoulder rehabilitation is not a side service — it is a core clinical focus. You are in the hands of a specialist, not a generalist.</div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-num">02</div>
+          <div class="reason-title">Evidence-Based Protocols</div>
+          <div class="reason-desc">Every rehabilitation programme follows current clinical research and internationally validated post-surgical protocols. Dr. Rawal stays at the forefront of MSK science — including presenting research at the Bangalore Shoulder Summit — so your recovery plan reflects the best available evidence.</div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-num">03</div>
+          <div class="reason-title">Fully Personalised to You</div>
+          <div class="reason-desc">No two shoulder surgeries are identical. Your programme is built around your specific procedure, your surgeon's guidelines, your lifestyle, and your goals — whether that's returning to elite sport, lifting your grandchildren, or simply sleeping without pain.</div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-num">04</div>
+          <div class="reason-title">Seamless Surgical Collaboration</div>
+          <div class="reason-desc">Dr. Rawal works closely with orthopaedic surgeons to ensure your rehab aligns precisely with your operative findings and post-op precautions. Communication between your surgical and physiotherapy teams is never left to chance.</div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-num">05</div>
+          <div class="reason-title">Manual Therapy + Advanced Techniques</div>
+          <div class="reason-desc">Beyond exercises, treatment includes hands-on manual therapy, targeted dry needling for pain and tension, kinesiology taping for joint support, and aquatic therapy to restore range of motion with minimal load — a comprehensive toolkit unavailable in standard clinics.</div>
+        </div>
+        <div class="reason-card">
+          <div class="reason-num">06</div>
+          <div class="reason-title">Outcome-Focused from Day One</div>
+          <div class="reason-desc">Progress is measured at every session — pain levels, range of motion, strength, and functional ability. Goals are adjusted as you improve, ensuring you are always progressing and never stuck on an outdated protocol. Your outcome is tracked, not assumed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCEDURES WE REHAB -->
+  <div class="shoulder-surgeries">
+    <div class="wrap">
+      <p class="sec-label">Procedures We Rehabilitate</p>
+      <h2 class="sec-title" style="margin-bottom:40px;">Shoulder Surgeries<br>We Specialise In</h2>
+      <div class="surgeries-grid">
+        <div class="surgery-item"><span class="surgery-icon">🔧</span>Rotator Cuff Repair</div>
+        <div class="surgery-item"><span class="surgery-icon">🔩</span>Shoulder Labrum Repair (SLAP / Bankart)</div>
+        <div class="surgery-item"><span class="surgery-icon">⚙️</span>Total Shoulder Replacement</div>
+        <div class="surgery-item"><span class="surgery-icon">🦾</span>Reverse Shoulder Arthroplasty</div>
+        <div class="surgery-item"><span class="surgery-icon">✂️</span>Acromioplasty / Subacromial Decompression</div>
+        <div class="surgery-item"><span class="surgery-icon">🩹</span>Shoulder Stabilisation Surgery</div>
+        <div class="surgery-item"><span class="surgery-icon">💉</span>Biceps Tenodesis / Tenotomy</div>
+        <div class="surgery-item"><span class="surgery-icon">🏥</span>AC Joint Reconstruction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA STRIP -->
+  <div class="shoulder-cta-strip">
+    <div class="shoulder-cta-strip-inner">
+      <div class="strip-text">
+        <div class="strip-title">Ready to Begin Your Shoulder Recovery?</div>
+        <div class="strip-sub">Call or message Dr. Rawal directly — early rehabilitation leads to better outcomes.</div>
+      </div>
+      <div class="strip-actions">
+        <a href="tel:+917829957720" class="strip-btn-dark">📞 Call +91 78299 57720</a>
+        <a href="#contact" class="strip-btn-outline">Send a Message</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+<div id="about" style="background:var(--white);padding:100px 80px;">
+  <div class="wrap">
+    <div class="about-grid">
+      <div style="position:relative;">
+        <div class="about-photo">🩺
+          <!-- Replace emoji with: <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" /> -->
+        </div>
+        <div class="about-badge">
+          <div class="badge-num">5+</div>
+          <div class="badge-txt">Years of<br>Excellence</div>
+        </div>
+      </div>
+      <div class="about-text" style="padding-top:10px;">
+        <p class="sec-label">About the Doctor</p>
+        <h2 class="sec-title" style="margin-bottom:28px;">Dr. Himanchu<br><em>A Rawal (PT)</em></h2>
+        <p>Dr. Himanchu A Rawal is a Musculoskeletal and Sports Physiotherapist based in Bangalore, holding an MPT in Musculoskeletal Sciences from Manipal College of Health Professionals.</p>
+        <p>With over 5 years of hands-on clinical experience, he has worked with elite sports teams, hospital-based rehabilitation units, and senior care settings — building deep, well-rounded expertise across all patient populations.</p>
+        <p>A conference speaker and active researcher, Dr. Rawal integrates the latest clinical evidence — including emerging applications of AI in healthcare — into daily practice. His approach prioritises education, adherence, and genuine long-term outcomes over short-term fixes.</p>
+        <div class="tags">
+          <div class="tag">Shoulder Specialist</div>
+          <div class="tag">Sports Rehabilitation</div>
+          <div class="tag">Aquatic Therapy</div>
+          <div class="tag">Dry Needling</div>
+          <div class="tag">AI in Healthcare</div>
+          <div class="tag">Conference Speaker</div>
+          <div class="tag">8 Languages</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" style="background:var(--navy);padding:100px 80px;">
+  <div class="wrap">
+    <p class="sec-label" style="color:var(--gold-light)">Get In Touch</p>
+    <h2 class="sec-title" style="color:var(--white)">Book Your<br><em>Appointment</em></h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">Ready to start your recovery? Reach out directly — same-day appointments often available.</p>
+        <div class="contact-methods">
+          <a href="tel:+917829957720" class="cmethod">
+            <div class="cmethod-icon">📞</div>
+            <div><div class="cmethod-lbl">Call or WhatsApp</div><div class="cmethod-val">+91 78299 57720</div></div>
+          </a>
+          <a href="/cdn-cgi/l/email-protection#5038393d313e333825223127313c68696610373d31393c7e333f3d" class="cmethod">
+            <div class="cmethod-icon">✉</div>
+            <div><div class="cmethod-lbl">Email</div><div class="cmethod-val"><span class="__cf_email__" data-cfemail="1c7475717d727f74696e7d6b7d7024252a5c7b717d7570327f7371">[email&#160;protected]</span></div></div>
+          </a>
+          <div class="cmethod" style="cursor:default;">
+            <div class="cmethod-icon">📍</div>
+            <div><div class="cmethod-lbl">Location</div><div class="cmethod-val">Bangalore, India</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-box">
+        <div class="form-box-title">Send a Message</div>
+        <div class="fg"><input type="text" placeholder="Your Name"/></div>
+        <div class="fg"><input type="tel" placeholder="Phone Number"/></div>
+        <div class="fg"><input type="email" placeholder="Email Address"/></div>
+        <div class="fg">
+          <select>
+            <option value="" disabled selected>Select Service</option>
+            <option>Musculoskeletal Rehabilitation</option>
+            <option>Sports Physiotherapy</option>
+            <option>Post-Surgical Rehabilitation</option>
+            <option>Aquatic Therapy</option>
+            <option>Dry Needling &amp; Taping</option>
+            <option>Geriatric Rehabilitation</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="fg"><textarea placeholder="Tell us about your condition or concern…"></textarea></div>
+        <button class="form-btn" onclick="alert('Thank you! Dr. Rawal will be in touch shortly.\n\nFor immediate assistance, call: +91 78299 57720')">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Dr. Himanchu <em>A Rawal</em></div>
+  <div class="footer-co
